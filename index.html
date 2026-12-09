@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Mila — Pôr do Sol no Cumbuco</title>
+
+    <!-- Meta Tags Open Graph para Preview no WhatsApp -->
+    <meta property="og:title" content="Para Mila — Pôr do Sol no Cumbuco 🌅">
+    <meta property="og:description" content="Aproveitando o vento do Cumbuco e o sol baixando atrás das pipas de kite, preparei isso aqui pra você.">
+    <meta property="og:image" content="foto1.jpg">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-twilight: #181425;
+            --gold: #f9d478;
+            --amber: #f4a261;
+            --coral: #e06d53;
+            --sand: #faf5ef;
+            --text-muted: rgba(254, 243, 199, 0.85);
+            --card-border: rgba(249, 212, 120, 0.24);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-twilight);
+            color: var(--sand);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Tela de Cadeado com Senha */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: radial-gradient(circle at 50% 30%, #2d1a33 0%, #181425 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+
+        .lock-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .lock-card {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 248, 240, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(252, 211, 77, 0.28);
+            border-radius: 26px;
+            padding: 34px 24px;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+        }
+
+        .lock-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(252, 211, 77, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .lock-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #fffbeb;
+            margin-bottom: 6px;
+        }
+
+        .lock-sub {
+            font-size: 0.88rem;
+            color: rgba(254, 243, 199, 0.85);
+            margin-bottom: 18px;
+        }
+
+        .password-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fcd34d;
+            margin-bottom: 8px;
+            letter-spacing: 0.03em;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(252, 211, 77, 0.4);
+            background: rgba(15, 23, 42, 0.75);
+            color: #fffbeb;
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-align: center;
+            margin-bottom: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .password-input::placeholder {
+            letter-spacing: normal;
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: rgba(254, 243, 199, 0.45);
+        }
+
+        .password-input:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+        }
+
+        @keyframes shakeInput {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .password-input.error {
+            border-color: #f43f5e;
+            animation: shakeInput 0.35s ease;
+        }
+
+        .lock-error {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fda4af;
+            min-height: 18px;
+            margin-bottom: 10px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f59e0b, #f43f5e);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(244, 63, 94, 0.3);
+        }
+
+        .lock-hint {
+            margin-top: 12px;
+            font-size: 11px;
+            color: rgba(253, 230, 138, 0.65);
+        }
+
+        /* Barra de Progresso de Leitura no Topo */
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 60;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f59e0b, #fb7185, #fde047);
+            transition: width 0.1s ease-out;
+        }
+
+        /* Botão de Áudio Ambiente / MP3 */
+        .audio-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(252, 211, 77, 0.3);
+            color: #fef3c7;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Seção Hero (Abertura) */
+        .hero {
+            position: relative;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-bg svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @keyframes kiteGlide1 {
+            0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+            50% { transform: translate(24px, -10px) rotate(4deg); }
+        }
+
+        @keyframes kiteGlide2 {
+            0%, 100% { transform: translate(0, 0) rotate(5deg); }
+            50% { transform: translate(-20px, -8px) rotate(-5deg); }
+        }
+
+        @keyframes shimmerWater {
+            0%, 100% { opacity: 0.35; transform: scaleX(0.95); }
+            50% { opacity: 0.85; transform: scaleX(1.05); }
+        }
+
+        @keyframes sunGlow {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        .kite-1 { animation: kiteGlide1 9s ease-in-out infinite; transform-origin: center; }
+        .kite-2 { animation: kiteGlide2 11s ease-in-out infinite; transform-origin: center; }
+        .water-shimmer { animation: shimmerWater 4s ease-in-out infinite; transform-origin: center; }
+        .sun-pulse { animation: sunGlow 6s ease-in-out infinite; transform-origin: center; }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 540px;
+            padding: 96px 24px 24px;
+            margin: auto 0;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.35rem, 8vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.12;
+            color: #fffbeb;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+            margin-bottom: 18px;
+        }
+
+        .hero-title span {
+            font-style: italic;
+            color: #fcd34d;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: rgba(254, 243, 199, 0.92);
+            max-width: 420px;
+            margin: 0 auto;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .scroll-cue {
+            position: relative;
+            z-index: 10;
+            padding-bottom: 32px;
+        }
+
+        .scroll-cue a {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(253, 230, 138, 0.85);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .mouse-icon {
+            width: 28px;
+            height: 44px;
+            margin-top: 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(253, 230, 138, 0.45);
+            display: flex;
+            justify-content: center;
+            padding-top: 8px;
+        }
+
+        .mouse-dot {
+            width: 5px;
+            height: 9px;
+            border-radius: 999px;
+            background: #fcd34d;
+            animation: bounce 1.8s infinite;
+        }
+
+        /* Animação Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estrutura de Seções */
+        .section-wrap {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 52px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-kicker {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #fbbf24;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(1.9rem, 6vw, 2.5rem);
+            font-weight: 700;
+            color: #fffbeb;
+            line-height: 1.2;
+        }
+
+        .divider {
+            width: 64px;
+            height: 2px;
+            margin: 14px auto 0;
+            background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+        }
+
+        /* Cartões da História */
+        .story-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 248, 240, 0.07);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(252, 211, 77, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .card-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #fcd34d;
+        }
+
+        .glass-card h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #fffbeb;
+            margin-bottom: 10px;
+        }
+
+        .glass-card p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .glass-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Galeria Polaroid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+                gap: 20px;
+            }
+        }
+
+        .polaroid {
+            background: #fdfbf7;
+            padding: 10px 10px 18px;
+            border-radius: 14px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .polaroid:active {
+            transform: scale(0.98);
+        }
+
+        .polaroid-img-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fef3c7, #ffedd5, #ffe4e6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .polaroid-img-box img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+        }
+
+        .polaroid-placeholder {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            color: #78350f;
+            font-size: 12px;
+        }
+
+        .polaroid-caption {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-top: 10px;
+        }
+
+        .zoom-hint {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Lightbox (Modal Foto Tela Cheia) */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 18, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            border: 3px solid #fdfbf7;
+        }
+
+        .lightbox-caption {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            color: #fde68a;
+            margin-top: 14px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Checklist Interativo: Próximos Planos */
+        .plans-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .plan-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 248, 240, 0.06);
+            border: 1px solid rgba(249, 212, 120, 0.22);
+            border-radius: 16px;
+            padding: 15px 18px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+            user-select: none;
+        }
+
+        .plan-item.checked {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(251, 191, 36, 0.55);
+        }
+
+        .plan-check {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            border: 2px solid #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #181425;
+            flex-shrink: 0;
+            transition: background 0.2s ease;
+        }
+
+        .plan-item.checked .plan-check {
+            background: #fbbf24;
+        }
+
+        .plan-text {
+            font-size: 0.93rem;
+            color: #fef3c7;
+        }
+
+        /* Cartão do Pedido */
+        .proposal-section {
+            padding: 36px 20px 72px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .proposal-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            min-height: 410px;
+            background: rgba(250, 245, 239, 0.97);
+            color: #1f1a24;
+            border-radius: 28px;
+            padding: 40px 24px 36px;
+            text-align: center;
+            border: 1px solid rgba(244, 162, 97, 0.4);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .proposal-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #fbbf24, #f43f5e, #fbbf24);
+        }
+
+        .ring-badge {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .proposal-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #e11d48;
+            margin-bottom: 8px;
+        }
+
+        .proposal-question {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2rem, 7vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .proposal-sub {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        .buttons-row {
+            width: 100%;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn-sim {
+            background: linear-gradient(135deg, #f43f5e, #f97316, #f59e0b);
+            color: #fff;
+            border: none;
+            border-radius: 16px;
+            padding: 14px 32px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(244, 63, 94, 0.32);
+            transition: transform 0.2s ease;
+            z-index: 2;
+        }
+
+        .btn-nao {
+            background: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 14px 26px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: left 0.22s cubic-bezier(0.34, 1.4, 0.64, 1),
+                        top 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+            user-select: none;
+            z-index: 15;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+        }
+
+        .tease-text {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #e11d48;
+            min-height: 20px;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        /* Tela de Celebração */
+        .celebration-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .celebration-view.active {
+            display: flex;
+        }
+
+        .ticket-box {
+            width: 100%;
+            margin: 16px 0 14px;
+            padding: 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fffbeb, #fff1f2);
+            border: 2px dashed rgba(245, 158, 11, 0.7);
+            text-align: left;
+            font-size: 0.84rem;
+            color: #334155;
+            line-height: 1.65;
+        }
+
+        .ticket-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #fde68a;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #92400e;
+        }
+
+        .live-timer {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #fcd34d;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #b45309;
+        }
+
+        /* Vale-Escolha Jantar de Comemoração */
+        .voucher-box {
+            width: 100%;
+            margin-bottom: 14px;
+            padding: 14px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid #fed7aa;
+            text-align: left;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+        }
+
+        .voucher-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #c2410c;
+            margin-bottom: 4px;
+        }
+
+        .voucher-sub {
+            font-size: 0.8rem;
+            color: #475569;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .rest-option {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .rest-option:active {
+            transform: scale(0.99);
+        }
+
+        .rest-option.selected {
+            border-color: #f43f5e;
+            background: #fff1f2;
+            box-shadow: 0 4px 12px rgba(244, 63, 94, 0.12);
+        }
+
+        .rest-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .rest-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .rest-option.selected .rest-name {
+            color: #be123c;
+        }
+
+        .rest-check {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #e11d48;
+            opacity: 0;
+        }
+
+        .rest-option.selected .rest-check {
+            opacity: 1;
+        }
+
+        .rest-cuisine {
+            font-size: 0.74rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .action-buttons-stack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+
+        .btn-download {
+            width: 100%;
+            background: #0f172a;
+            color: #fef3c7;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 14px;
+            padding: 13px 18px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            background: #16a34a;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 18px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+        }
+
+        .btn-download:active,
+        .btn-whatsapp:active {
+            transform: scale(0.98);
+        }
+
+        @keyframes floatCelebration {
+            0% { transform: translateY(105vh) scale(0.7) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-15vh) scale(1.2) rotate(320deg); opacity: 0; }
+        }
+
+        .celebration-particle {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatCelebration linear forwards;
+        }
+
+        footer {
+            text-align: center;
+            padding: 0 16px 36px;
+            font-size: 12px;
+            color: rgba(253, 230, 138, 0.55);
+            user-select: none;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tela de Abertura com Senha (14112026) -->
+    <div class="lock-screen" id="lock-screen">
+        <div class="lock-card">
+            <div class="lock-icon">🔒</div>
+            <h2 class="lock-title">Exclusivo para Mila</h2>
+            <p class="lock-sub">Cumbuco/CE • 12 de dezembro de 2026</p>
+
+            <label for="password-input" class="password-label">
+                Senha: Dia Que Nos Conhecemos
+            </label>
+            <input
+                type="tel"
+                id="password-input"
+                class="password-input"
+                placeholder="DDMMAAAA"
+                maxlength="10"
+                autocomplete="off"
+                inputmode="numeric"
+            >
+            <div class="lock-error" id="lock-error">Senha incorreta. Tenta de novo 😉</div>
+
+            <button class="lock-btn" id="unlock-btn">Abrir no Pôr do Sol ✨</button>
+            <p class="lock-hint">A música começa automaticamente ao desbloquear 🎵</p>
+        </div>
+    </div>
+
+    <!-- Barra de Progresso no Topo -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Elemento de Áudio Real Opcional (musica.mp3 na mesma pasta) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="audio-toggle" class="audio-btn" aria-label="Ativar ou pausar música ambiente">
+        <span id="audio-icon">🔇</span>
+        <span id="audio-label">Trilha Pôr do Sol</span>
+    </button>
+
+    <!-- 1. ABERTURA PÔR DO SOL -->
+    <header class="hero">
+        <div class="hero-bg">
+            <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#181425"/>
+                        <stop offset="28%" stop-color="#36224a"/>
+                        <stop offset="52%" stop-color="#9e4756"/>
+                        <stop offset="68%" stop-color="#e77e54"/>
+                        <stop offset="76%" stop-color="#f9c86b"/>
+                    </linearGradient>
+                    <radialGradient id="sunGradient" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#fff8d6"/>
+                        <stop offset="55%" stop-color="#fcd36a"/>
+                        <stop offset="100%" stop-color="#f28544" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="lagoonGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#f6a95e"/>
+                        <stop offset="20%" stop-color="#91495b"/>
+                        <stop offset="55%" stop-color="#2e2444"/>
+                        <stop offset="100%" stop-color="#181425"/>
+                    </linearGradient>
+                </defs>
+
+                <rect width="800" height="760" fill="url(#skyGradient)"/>
+                <circle cx="140" cy="110" r="1.5" fill="#fff" opacity="0.6"/>
+                <circle cx="650" cy="95" r="2" fill="#fff" opacity="0.5"/>
+                <circle cx="480" cy="160" r="1.2" fill="#fff" opacity="0.7"/>
+                <circle cx="240" cy="210" r="1.5" fill="#fff" opacity="0.4"/>
+
+                <g class="sun-pulse">
+                    <circle cx="400" cy="640" r="190" fill="url(#sunGradient)" opacity="0.55"/>
+                    <circle cx="400" cy="645" r="78" fill="#fff4c2"/>
+                </g>
+
+                <path d="M0,655 Q180,625 360,650 T800,645 L800,675 L0,675 Z" fill="#4a2843" opacity="0.75"/>
+                <path d="M0,665 Q250,645 520,662 T800,658 L800,680 L0,680 Z" fill="#2d1a33"/>
+
+                <g class="kite-1">
+                    <path d="M185,435 Q215,405 245,435 Q215,423 185,435 Z" fill="#1e152a"/>
+                    <line x1="188" y1="435" x2="205" y2="682" stroke="#1e152a" stroke-width="0.7" opacity="0.45"/>
+                    <line x1="242" y1="435" x2="205" y2="682" stroke="#1e152a" stroke-width="0.7" opacity="0.45"/>
+                </g>
+
+                <g class="kite-2">
+                    <path d="M555,475 Q580,450 605,475 Q580,465 555,475 Z" fill="#281a38" opacity="0.85"/>
+                    <line x1="558" y1="475" x2="572" y2="678" stroke="#281a38" stroke-width="0.6" opacity="0.35"/>
+                    <line x1="602" y1="475" x2="572" y2="678" stroke="#281a38" stroke-width="0.6" opacity="0.35"/>
+                </g>
+
+                <rect x="0" y="670" width="800" height="330" fill="url(#lagoonGradient)"/>
+
+                <g class="water-shimmer">
+                    <ellipse cx="400" cy="685" rx="95" ry="4" fill="#ffe699" opacity="0.85"/>
+                    <ellipse cx="400" cy="702" rx="75" ry="3.5" fill="#ffd275" opacity="0.7"/>
+                    <ellipse cx="395" cy="722" rx="110" ry="3" fill="#f9b866" opacity="0.55"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Um fim de tarde feito para nós dois, <span>Mila</span>.
+            </h1>
+            <p class="hero-subtitle">
+                Aproveitando o vento do Cumbuco e o sol baixando atrás das pipas de kite, preparei isso aqui pra você.
+            </p>
+        </div>
+
+        <div class="scroll-cue">
+            <a href="#nossa-historia">
+                <span>Deslize devagar</span>
+                <div class="mouse-icon">
+                    <div class="mouse-dot"></div>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. NOSSA HISTÓRIA -->
+    <section id="nossa-historia" class="section-wrap">
+        <div class="section-header reveal">
+            <span class="section-kicker">Até aqui</span>
+            <h2 class="section-title">O que nos trouxe até esse momento</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="story-list">
+            <article class="glass-card reveal">
+                <div class="card-badge-row">
+                    <span class="card-icon">✨</span>
+                    <span class="card-tag">Sobre Nós</span>
+                </div>
+                <h3>O que eu mais curto na gente</h3>
+                <p>A nossa conexão e a facilidade com que a gente se encaixa no dia a dia. É raro encontrar alguém com quem tudo flui tão naturalmente — da parceria no meio da correria da semana, nos treinos, no trabalho e com os nossos amigos, até a leveza das nossas conversas, o nosso humor e aquele silêncio confortável quando a gente só quer estar perto.</p>
+                <p>Mais do que dividir bons momentos hoje, o que me faz querer dar esse passo é perceber que a gente olha na mesma direção. Gosto de saber que compartilhamos a mesma vontade de crescer profissionalmente, manter uma vida ativa e construir juntos o nosso patrimônio, a nossa história e a nossa família.</p>
+            </article>
+
+            <article class="glass-card reveal">
+                <div class="card-badge-row">
+                    <span class="card-icon">💛</span>
+                    <span class="card-tag">Sobre Você</span>
+                </div>
+                <h3>O que eu admiro em você</h3>
+                <p>Você tem um coração enorme e um jeito muito raro de cuidar das pessoas. Dá para ver o quanto cuidar faz parte da sua essência — tanto na sua entrega na obstetrícia quanto no dia a dia, estando sempre pronta para resolver, apoiar e fazer tudo por quem está à sua volta. Você demonstra carinho nas atitudes, nos detalhes e nessa presença constante de uma amiga e companheira leal.</p>
+                <p>Além disso, eu sou completamente encantado pela sua energia elétrica, pelo seu sorriso alto-astral e por esse seu jeito carinhoso (mesmo quando bate aquela sua teimosia que só faz você ser ainda mais autêntica). Estar perto de você contagia e faz qualquer momento ser muito melhor.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 3. GALERIA POLAROID (COM ZOOM AO CLICAR) -->
+    <section class="section-wrap" style="padding-top: 12px;">
+        <div class="section-header reveal">
+            <span class="section-kicker">Nossas Memórias</span>
+            <h2 class="section-title">Alguns registros</h2>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="polaroid reveal" data-src="foto1.jpg" data-caption="O começo ✨">
+                <div class="polaroid-img-box">
+                    <img src="foto1.jpg" alt="O começo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="polaroid-placeholder">
+                        <span style="font-size: 24px; margin-bottom: 4px;">📸</span>
+                        <strong>Foto 1</strong>
+                        <span>foto1.jpg</span>
+                    </div>
+                </div>
+                <p class="polaroid-caption">O começo ✨</p>
+                <div class="zoom-hint">Toque para ampliar</div>
+            </div>
+
+            <div class="polaroid reveal" data-src="foto2.jpg" data-caption="Bons momentos 💛">
+                <div class="polaroid-img-box">
+                    <img src="foto2.jpg" alt="Bons momentos" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="polaroid-placeholder">
+                        <span style="font-size: 24px; margin-bottom: 4px;">☀️</span>
+                        <strong>Foto 2</strong>
+                        <span>foto2.jpg</span>
+                    </div>
+                </div>
+                <p class="polaroid-caption">Bons momentos 💛</p>
+                <div class="zoom-hint">Toque para ampliar</div>
+            </div>
+
+            <div class="polaroid reveal" data-src="foto3.jpg" data-caption="Nós dois 🌅">
+                <div class="polaroid-img-box">
+                    <img src="foto3.jpg" alt="Nós dois" style="object-position: 62% center;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="polaroid-placeholder">
+                        <span style="font-size: 24px; margin-bottom: 4px;">🌊</span>
+                        <strong>Foto 3</strong>
+                        <span>foto3.jpg</span>
+                    </div>
+                </div>
+                <p class="polaroid-caption">Nós dois 🌅</p>
+                <div class="zoom-hint">Toque para ampliar</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CHECKLIST INTERATIVO: PRÓXIMOS PLANOS -->
+    <section class="section-wrap" style="padding-top: 12px;">
+        <div class="section-header reveal">
+            <span class="section-kicker">O que vem pela frente</span>
+            <h2 class="section-title">Nossos próximos planos</h2>
+            <p style="font-size: 0.85rem; color: rgba(254, 243, 199, 0.8); margin-top: 8px;">Toque para ir marcando tudo o que você topa viver comigo ✨</p>
+        </div>
+
+        <div class="plans-list reveal">
+            <div class="plan-item">
+                <div class="plan-check"></div>
+                <div class="plan-text">Passar o Natal com minha família</div>
+            </div>
+            <div class="plan-item">
+                <div class="plan-check"></div>
+                <div class="plan-text">Passar o Réveillon com nossos amigos</div>
+            </div>
+            <div class="plan-item">
+                <div class="plan-check"></div>
+                <div class="plan-text">Remar nos finais de semana comigo</div>
+            </div>
+            <div class="plan-item">
+                <div class="plan-check"></div>
+                <div class="plan-text">Iniciar o Kitesurf em 2027</div>
+            </div>
+            <div class="plan-item">
+                <div class="plan-check"></div>
+                <div class="plan-text">Manter nossos treinos e metas</div>
+            </div>
+            <div class="plan-item">
+                <div class="plan-check"></div>
+                <div class="plan-text">Dormir mais 👀</div>
+            </div>
+            <div class="plan-item" id="plan-oficializar">
+                <div class="plan-check"></div>
+                <div class="plan-text">Oficializar o namoro hoje no pôr do sol 🌅</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. O PEDIDO -->
+    <section id="o-pedido" class="proposal-section">
+        <div class="proposal-card reveal" id="proposal-card">
+            <div class="proposal-top-bar"></div>
+
+            <div id="question-view">
+                <div class="ring-badge">💍</div>
+                <p class="proposal-kicker">Olha para mim agora...</p>
+                <h2 class="proposal-question">Mila, quer namorar comigo?</h2>
+                <p class="proposal-sub">Responde aí com sinceridade.</p>
+
+                <div class="buttons-row">
+                    <button id="btn-sim" class="btn-sim">SIM! ❤️</button>
+                    <button id="btn-nao" class="btn-nao">NÃO</button>
+                </div>
+
+                <p id="tease-text" class="tease-text">Esse botão não funciona no pôr do sol do Cumbuco 😉</p>
+            </div>
+
+            <div id="celebration-view" class="celebration-view">
+                <div class="ring-badge" style="width: 68px; height: 68px; font-size: 32px;">🥂</div>
+                <h2 class="proposal-question" style="color: #e11d48;">Ela disse SIM! ❤️</h2>
+                <p class="proposal-sub" style="margin-bottom: 6px;">
+                    Melhor escolha do fim de semana, <strong>Mila</strong>. Agora é oficial.
+                </p>
+
+                <div class="ticket-box">
+                    <div class="ticket-head">
+                        <span>Registro Oficial de Namoro</span>
+                        <span>🌅</span>
+                    </div>
+                    <div><strong>Casal:</strong> Igor & Mila</div>
+                    <div><strong>Local:</strong> Cumbuco/CE</div>
+                    <div><strong>Data:</strong> <span id="official-date-label">12 de dezembro de 2026</span></div>
+                    <div><strong>Status:</strong> Namorando oficialmente 💍</div>
+                    <div class="live-timer" id="live-timer">⏱️ Tempo oficial: contando...</div>
+                </div>
+
+                <!-- Vale-Escolha Jantar de Comemoração -->
+                <div class="voucher-box">
+                    <div class="voucher-title">🍽️ Vale-Escolha • Jantar de Hoje</div>
+                    <p class="voucher-sub">Onde você quer comemorar nosso primeiro jantar oficial?</p>
+
+                    <div class="restaurant-list" id="restaurant-list">
+                        <button type="button" class="rest-option selected" data-rest="Le Charme Cumbuco">
+                            <div class="rest-top">
+                                <span class="rest-name">Le Charme Cumbuco</span>
+                                <span class="rest-check">✓</span>
+                            </div>
+                            <span class="rest-cuisine">Contemporâneo / Bistrô</span>
+                        </button>
+
+                        <button type="button" class="rest-option" data-rest="Sal Vila Restaurante">
+                            <div class="rest-top">
+                                <span class="rest-name">Sal Vila Restaurante</span>
+                                <span class="rest-check">✓</span>
+                            </div>
+                            <span class="rest-cuisine">Contemporâneo / Frutos do Mar e Grelhados</span>
+                        </button>
+
+                        <button type="button" class="rest-option" data-rest="Secret Spot Restaurante">
+                            <div class="rest-top">
+                                <span class="rest-name">Secret Spot Restaurante</span>
+                                <span class="rest-check">✓</span>
+                            </div>
+                            <span class="rest-cuisine">Contemporâneo / Frutos do Mar</span>
+                        </button>
+
+                        <button type="button" class="rest-option" data-rest="NITHAI Restaurante Japones">
+                            <div class="rest-top">
+                                <span class="rest-name">NITHAI Restaurante Japones</span>
+                                <span class="rest-check">✓</span>
+                            </div>
+                            <span class="rest-cuisine">Japonês / Asiático Contemporâneo</span>
+                        </button>
+
+                        <button type="button" class="rest-option" data-rest="Terra Mia Pizzaria & Restaurante">
+                            <div class="rest-top">
+                                <span class="rest-name">Terra Mia | Pizzaria & Restaurante | Cumbuco</span>
+                                <span class="rest-check">✓</span>
+                            </div>
+                            <span class="rest-cuisine">Italiano / Pizzaria</span>
+                        </button>
+
+                        <button type="button" class="rest-option" data-rest="Sabor da Praia Steak House Cumbuco">
+                            <div class="rest-top">
+                                <span class="rest-name">Sabor da Praia Steak House Cumbuco</span>
+                                <span class="rest-check">✓</span>
+                            </div>
+                            <span class="rest-cuisine">Churrascaria / Carnes e Frutos do Mar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-buttons-stack">
+                    <button class="btn-download" id="btn-download">
+                        Salvar Imagem do Comprovante 📸
+                    </button>
+                    <button class="btn-whatsapp" id="btn-whatsapp">
+                        Enviar confirmação no WhatsApp 💬
+                    </button>
+                </div>
+
+                <p style="font-size: 11px; color: #64748b; font-weight: 600;">
+                    Salve este link nos favoritos para acompanhar nosso contador!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="secret-footer" title="Toque 5 vezes para resetar o teste">
+        Feito para a Mila • Cumbuco, CE
+    </footer>
+
+    <!-- Canvas de Fogos de Artifício e Explosão de Corações -->
+    <canvas id="fx-canvas" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 95;"></canvas>
+
+    <!-- Modal Lightbox para ampliar as fotos -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Fechar foto">✕</button>
+        <img id="lightbox-img" src="" alt="Foto ampliada">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const STORAGE_KEY = 'igor_mila_namoro_2026';
+            const REST_STORAGE_KEY = 'igor_mila_restaurante_2026';
+            const SENHA_CORRETA = '14112026';
+
+            // 9. Controle de Áudio com Fade-in Suave + Pausa Automática ao Minimizar
+            const audioToggle = document.getElementById('audio-toggle');
+            const audioIcon = document.getElementById('audio-icon');
+            const audioLabel = document.getElementById('audio-label');
+            const bgMusic = document.getElementById('bg-music');
+
+            let audioCtx = null;
+            let isPlaying = false;
+            let pausedByVisibility = false;
+            let chordInterval = null;
+            let fadeInterval = null;
+            let usingMp3 = false;
+            const TARGET_VOLUME = 0.55;
+
+            function fadeAudioTo(targetVol, durationMs, onComplete) {
+                clearInterval(fadeInterval);
+                const steps = 25;
+                const stepTime = Math.max(20, Math.floor(durationMs / steps));
+                const startVol = bgMusic.volume;
+                const delta = (targetVol - startVol) / steps;
+                let currentStep = 0;
+
+                fadeInterval = setInterval(() => {
+                    currentStep++;
+                    const nextVol = Math.min(1, Math.max(0, startVol + delta * currentStep));
+                    bgMusic.volume = nextVol;
+
+                    if (currentStep >= steps) {
+                        clearInterval(fadeInterval);
+                        bgMusic.volume = targetVol;
+                        if (onComplete) onComplete();
+                    }
+                }, stepTime);
+            }
+
+            function tocarAcordeSintetizado(freqs) {
+                if (!audioCtx || !isPlaying || usingMp3) return;
+                const now = audioCtx.currentTime;
+                freqs.forEach((freq) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.03, now + 1.4);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.6);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 4.8);
+                });
+            }
+
+            function iniciarSintetizador() {
+                usingMp3 = false;
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) audioCtx = new AudioContext();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const acordes = [
+                    [174.61, 220.00, 261.63, 329.63],
+                    [130.81, 196.00, 246.94, 329.63],
+                    [220.00, 261.63, 329.63, 392.00],
+                    [196.00, 246.94, 293.66, 329.63]
+                ];
+                let idx = 0;
+                tocarAcordeSintetizado(acordes[idx]);
+                chordInterval = setInterval(() => {
+                    idx = (idx + 1) % acordes.length;
+                    tocarAcordeSintetizado(acordes[idx]);
+                }, 4600);
+            }
+
+            function iniciarMusica() {
+                if (isPlaying) return;
+                isPlaying = true;
+                pausedByVisibility = false;
+                audioIcon.textContent = '🎵';
+                audioLabel.textContent = 'Tocando...';
+
+                bgMusic.volume = 0.01;
+                const playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        usingMp3 = true;
+                        fadeAudioTo(TARGET_VOLUME, 3000);
+                    }).catch(() => {
+                        iniciarSintetizador();
+                    });
+                } else {
+                    iniciarSintetizador();
+                }
+            }
+
+            function pausarMusica(isAutoPause = false) {
+                if (!isPlaying && !isAutoPause) return;
+                clearInterval(fadeInterval);
+                clearInterval(chordInterval);
+
+                if (usingMp3 && !bgMusic.paused) {
+                    fadeAudioTo(0.01, 450, () => {
+                        bgMusic.pause();
+                    });
+                } else {
+                    bgMusic.pause();
+                }
+
+                isPlaying = false;
+                if (!isAutoPause) {
+                    pausedByVisibility = false;
+                }
+                audioIcon.textContent = '🔇';
+                audioLabel.textContent = 'Trilha Pôr do Sol';
+            }
+
+            audioToggle.addEventListener('click', () => {
+                if (!isPlaying) {
+                    iniciarMusica();
+                } else {
+                    pausarMusica(false);
+                }
+            });
+
+            // Pausa automática ao minimizar Safari/aba e retomada suave ao voltar
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (isPlaying) {
+                        pausedByVisibility = true;
+                        pausarMusica(true);
+                    }
+                } else {
+                    if (pausedByVisibility) {
+                        iniciarMusica();
+                    }
+                }
+            });
+
+            // 0. Tela de Abertura com Senha (14112026) + Início automático da música
+            const lockScreen = document.getElementById('lock-screen');
+            const passwordInput = document.getElementById('password-input');
+            const lockError = document.getElementById('lock-error');
+            const unlockBtn = document.getElementById('unlock-btn');
+
+            if (localStorage.getItem(STORAGE_KEY)) {
+                lockScreen.classList.add('hidden');
+            }
+
+            function desbloquearSite() {
+                lockError.style.opacity = '0';
+                lockScreen.classList.add('hidden');
+                passwordInput.blur();
+                iniciarMusica();
+            }
+
+            function verificarSenha() {
+                const digitado = passwordInput.value.replace(/\D/g, '').trim();
+                if (digitado === SENHA_CORRETA) {
+                    desbloquearSite();
+                } else {
+                    lockError.style.opacity = '1';
+                    passwordInput.classList.remove('error');
+                    void passwordInput.offsetWidth;
+                    passwordInput.classList.add('error');
+                }
+            }
+
+            unlockBtn.addEventListener('click', verificarSenha);
+            passwordInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') verificarSenha();
+            });
+            passwordInput.addEventListener('input', () => {
+                lockError.style.opacity = '0';
+                const limpo = passwordInput.value.replace(/\D/g, '');
+                if (limpo === SENHA_CORRETA) {
+                    desbloquearSite();
+                }
+            });
+
+            // Atalho secreto de reset (5 toques no rodapé)
+            const secretFooter = document.getElementById('secret-footer');
+            let footerTaps = 0;
+            let footerTapTimer = null;
+
+            secretFooter.addEventListener('click', () => {
+                footerTaps++;
+                clearTimeout(footerTapTimer);
+                footerTapTimer = setTimeout(() => { footerTaps = 0; }, 2000);
+
+                if (footerTaps >= 5) {
+                    footerTaps = 0;
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.removeItem(REST_STORAGE_KEY);
+                    alert('Teste resetado! A página vai recarregar na tela inicial.');
+                    location.reload();
+                }
+            });
+
+            // 1. Barra de Progresso de Leitura
+            const progressFill = document.getElementById('progress-fill');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+                progressFill.style.width = `${pct}%`;
+            }, { passive: true });
+
+            // 2. Scroll Reveal (Aparição suave ao rolar)
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // 3. Lightbox das Fotos Polaroid
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            document.querySelectorAll('.polaroid').forEach(card => {
+                card.addEventListener('click', () => {
+                    const src = card.getAttribute('data-src');
+                    const cap = card.getAttribute('data-caption');
+                    lightboxImg.src = src;
+                    lightboxCaption.textContent = cap;
+                    lightbox.classList.add('active');
+                });
+            });
+
+            lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) lightbox.classList.remove('active');
+            });
+
+            // 4. Checklist Interativo + Scroll Automático para o Pedido
+            document.querySelectorAll('.plan-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    item.classList.toggle('checked');
+                    const isChecked = item.classList.contains('checked');
+                    const box = item.querySelector('.plan-check');
+                    box.textContent = isChecked ? '✓' : '';
+
+                    if (item.id === 'plan-oficializar' && isChecked) {
+                        const pedidoSection = document.getElementById('o-pedido');
+                        if (pedidoSection) {
+                            setTimeout(() => {
+                                pedidoSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }, 280);
+                        }
+                    }
+                });
+            });
+
+            // 5. Lógica do Botão "NÃO" Fujão (Amplo dentro do card)
+            const proposalCard = document.getElementById('proposal-card');
+            const btnSim = document.getElementById('btn-sim');
+            const btnNao = document.getElementById('btn-nao');
+            const teaseText = document.getElementById('tease-text');
+            const questionView = document.getElementById('question-view');
+            const celebrationView = document.getElementById('celebration-view');
+
+            const frases = [
+                "Esse botão não funciona no pôr do sol do Cumbuco 😉",
+                "O vento do Cumbuco soprou esse botão pra longe! 🪁",
+                "Ops! Tenta o botão ao lado ❤️",
+                "Opção 'NÃO' indisponível por aqui 🌅",
+                "Nem adianta correr atrás dele ✨"
+            ];
+
+            let tentativas = 0;
+            let naoSolto = false;
+
+            function fugirBotaoNao(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                const cardRect = proposalCard.getBoundingClientRect();
+                const btnRect = btnNao.getBoundingClientRect();
+                const simRect = btnSim.getBoundingClientRect();
+
+                if (!naoSolto) {
+                    const startLeft = btnRect.left - cardRect.left;
+                    const startTop = btnRect.top - cardRect.top;
+                    proposalCard.appendChild(btnNao);
+                    btnNao.style.position = 'absolute';
+                    btnNao.style.left = `${startLeft}px`;
+                    btnNao.style.top = `${startTop}px`;
+                    btnNao.style.margin = '0';
+                    naoSolto = true;
+                }
+
+                const pad = 16;
+                const maxX = Math.max(pad, cardRect.width - btnRect.width - pad);
+                const maxY = Math.max(pad + 6, cardRect.height - btnRect.height - pad);
+
+                const simLeft = simRect.left - cardRect.left;
+                const simTop = simRect.top - cardRect.top;
+                const simRight = simLeft + simRect.width;
+                const simBottom = simTop + simRect.height;
+
+                const curX = parseFloat(btnNao.style.left) || 0;
+                const curY = parseFloat(btnNao.style.top) || 0;
+
+                let newX = pad;
+                let newY = pad;
+                let tries = 0;
+
+                do {
+                    newX = Math.floor(Math.random() * (maxX - pad + 1)) + pad;
+                    newY = Math.floor(Math.random() * (maxY - pad + 1)) + pad;
+                    tries++;
+
+                    const sobrepoeSim = !(
+                        newX + btnRect.width < simLeft - 14 ||
+                        newX > simRight + 14 ||
+                        newY + btnRect.height < simTop - 14 ||
+                        newY > simBottom + 14
+                    );
+
+                    const distancia = Math.hypot(newX - curX, newY - curY);
+
+                    if (!sobrepoeSim && distancia > 120) break;
+                } while (tries < 35);
+
+                btnNao.style.left = `${newX}px`;
+                btnNao.style.top = `${newY}px`;
+
+                tentativas++;
+                const scale = Math.min(1 + tentativas * 0.05, 1.32);
+                btnSim.style.transform = `scale(${scale})`;
+
+                teaseText.textContent = frases[(tentativas - 1) % frases.length];
+                teaseText.style.opacity = '1';
+            }
+
+            btnNao.addEventListener('mouseenter', fugirBotaoNao);
+            btnNao.addEventListener('touchstart', fugirBotaoNao, { passive: false });
+            btnNao.addEventListener('click', fugirBotaoNao);
+
+            // 6. Seletor do Vale-Escolha (Restaurante de Comemoração)
+            let restauranteEscolhido = localStorage.getItem(REST_STORAGE_KEY) || 'Le Charme Cumbuco';
+            const restOptions = document.querySelectorAll('.rest-option');
+
+            function atualizarSelecaoRestaurante(nomeRest) {
+                restauranteEscolhido = nomeRest;
+                localStorage.setItem(REST_STORAGE_KEY, nomeRest);
+                restOptions.forEach(opt => {
+                    if (opt.getAttribute('data-rest') === nomeRest) {
+                        opt.classList.add('selected');
+                    } else {
+                        opt.classList.remove('selected');
+                    }
+                });
+            }
+
+            atualizarSelecaoRestaurante(restauranteEscolhido);
+
+            restOptions.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    atualizarSelecaoRestaurante(opt.getAttribute('data-rest'));
+                });
+            });
+
+            // 7. Celebração + Persistência (localStorage) + Cronômetro Oficial
+            const liveTimerEl = document.getElementById('live-timer');
+            const officialDateLabel = document.getElementById('official-date-label');
+            const planOficializar = document.getElementById('plan-oficializar');
+            let timerInterval = null;
+
+            function formatarDataHoraPT(dateObj) {
+                const pad2 = (n) => String(n).padStart(2, '0');
+                const meses = [
+                    'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+                    'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+                ];
+                return `${dateObj.getDate()} de ${meses[dateObj.getMonth()]} de ${dateObj.getFullYear()} às ${pad2(dateObj.getHours())}:${pad2(dateObj.getMinutes())}`;
+            }
+
+            function iniciarCronometro(timestampIso) {
+                if (timerInterval) clearInterval(timerInterval);
+                const referencia = new Date(timestampIso);
+                officialDateLabel.textContent = formatarDataHoraPT(referencia);
+
+                const atualizar = () => {
+                    const diffMs = Math.max(0, Date.now() - referencia.getTime());
+                    const totalSeg = Math.floor(diffMs / 1000);
+                    const dias = Math.floor(totalSeg / 86400);
+                    const horas = Math.floor((totalSeg % 86400) / 3600);
+                    const mins = Math.floor((totalSeg % 3600) / 60);
+                    const segs = totalSeg % 60;
+
+                    if (dias > 0) {
+                        liveTimerEl.textContent = `⏱️ Juntos oficialmente há ${dias}d ${horas}h ${mins}m ${segs}s`;
+                    } else {
+                        liveTimerEl.textContent = `⏱️ Juntos oficialmente há ${horas}h ${mins}m ${segs}s`;
+                    }
+                };
+
+                atualizar();
+                timerInterval = setInterval(atualizar, 1000);
+            }
+
+            function ativarModoOficial(timestampIso, comParticulas) {
+                btnNao.style.display = 'none';
+                questionView.style.display = 'none';
+                celebrationView.classList.add('active');
+
+                if (planOficializar) {
+                    planOficializar.classList.add('checked');
+                    planOficializar.querySelector('.plan-check').textContent = '✓';
+                }
+
+                if (comParticulas) {
+                    lancarParticulas();
+                }
+
+                iniciarCronometro(timestampIso);
+            }
+
+            function lancarParticulas() {
+                // 1. Emojis flutuantes (corações, brilhos, taças, anel)
+                const simbolos = ['❤️', '💖', '✨', '🌅', '💛', '🥂', '💍', '🥰'];
+                for (let i = 0; i < 48; i++) {
+                    setTimeout(() => {
+                        const p = document.createElement('div');
+                        p.className = 'celebration-particle';
+                        p.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+                        p.style.left = `${Math.random() * 92}vw`;
+                        p.style.fontSize = `${Math.floor(Math.random() * 20) + 22}px`;
+                        const dur = (Math.random() * 2.2) + 3.2;
+                        p.style.animationDuration = `${dur}s`;
+                        document.body.appendChild(p);
+                        setTimeout(() => p.remove(), dur * 1000);
+                    }, i * 65);
+                }
+
+                // 2. Fogos de artifício + explosão de corações no Canvas
+                const fxCanvas = document.getElementById('fx-canvas');
+                if (!fxCanvas) return;
+                const ctx = fxCanvas.getContext('2d');
+                fxCanvas.width = window.innerWidth;
+                fxCanvas.height = window.innerHeight;
+
+                const cores = ['#fbbf24', '#f43f5e', '#fb7185', '#fde047', '#f97316', '#ffffff', '#ff8fab'];
+                let sparks = [];
+                let animId = null;
+
+                function desenharCoracao(c, x, y, size, color, alpha, rot) {
+                    c.save();
+                    c.translate(x, y);
+                    c.rotate(rot);
+                    c.globalAlpha = Math.max(0, alpha);
+                    c.fillStyle = color;
+                    c.beginPath();
+                    const topCurveHeight = size * 0.3;
+                    c.moveTo(0, topCurveHeight);
+                    c.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+                    c.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.15, 0, size);
+                    c.bezierCurveTo(0, (size + topCurveHeight) / 1.15, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+                    c.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+                    c.closePath();
+                    c.fill();
+                    c.restore();
+                }
+
+                function explodirFogo(cx, cy, formaCoracao) {
+                    const qtd = formaCoracao ? 46 : 55;
+                    const corBase = cores[Math.floor(Math.random() * cores.length)];
+                    for (let i = 0; i < qtd; i++) {
+                        let vx, vy;
+                        if (formaCoracao) {
+                            const t = (Math.PI * 2 * i) / qtd;
+                            const hx = 16 * Math.pow(Math.sin(t), 3);
+                            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                            const speed = 0.24 + Math.random() * 0.06;
+                            vx = hx * speed;
+                            vy = hy * speed;
+                        } else {
+                            const ang = Math.random() * Math.PI * 2;
+                            const vel = 2.2 + Math.random() * 5.2;
+                            vx = Math.cos(ang) * vel;
+                            vy = Math.sin(ang) * vel;
+                        }
+
+                        sparks.push({
+                            x: cx,
+                            y: cy,
+                            vx,
+                            vy,
+                            alpha: 1,
+                            decay: 0.012 + Math.random() * 0.01,
+                            color: Math.random() > 0.35 ? corBase : cores[Math.floor(Math.random() * cores.length)],
+                            isHeart: Math.random() > 0.45,
+                            size: 8 + Math.random() * 8,
+                            rot: (Math.random() - 0.5) * 0.8
+                        });
+                    }
+                }
+
+                const w = fxCanvas.width;
+                const h = fxCanvas.height;
+                const disparos = [
+                    { t: 0, x: w * 0.5, y: h * 0.28, heart: true },
+                    { t: 320, x: w * 0.24, y: h * 0.22, heart: false },
+                    { t: 620, x: w * 0.76, y: h * 0.24, heart: false },
+                    { t: 980, x: w * 0.5, y: h * 0.20, heart: true },
+                    { t: 1380, x: w * 0.3, y: h * 0.34, heart: false },
+                    { t: 1750, x: w * 0.7, y: h * 0.32, heart: true },
+                    { t: 2200, x: w * 0.5, y: h * 0.25, heart: true }
+                ];
+
+                disparos.forEach(d => {
+                    setTimeout(() => explodirFogo(d.x, d.y, d.heart), d.t);
+                });
+
+                function loopFx() {
+                    ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+                    for (let i = sparks.length - 1; i >= 0; i--) {
+                        const s = sparks[i];
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        s.vy += 0.065;
+                        s.vx *= 0.985;
+                        s.alpha -= s.decay;
+
+                        if (s.alpha <= 0) {
+                            sparks.splice(i, 1);
+                            continue;
+                        }
+
+                        if (s.isHeart) {
+                            desenharCoracao(ctx, s.x, s.y, s.size, s.color, s.alpha, s.rot);
+                        } else {
+                            ctx.save();
+                            ctx.globalAlpha = Math.max(0, s.alpha);
+                            ctx.fillStyle = s.color;
+                            ctx.beginPath();
+                            ctx.arc(s.x, s.y, 2.8, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                        }
+                    }
+
+                    if (sparks.length > 0) {
+                        animId = requestAnimationFrame(loopFx);
+                    } else {
+                        ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+                        cancelAnimationFrame(animId);
+                    }
+                }
+
+                loopFx();
+            }
+
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                ativarModoOficial(savedData, false);
+            }
+
+            btnSim.addEventListener('click', () => {
+                const agoraIso = new Date().toISOString();
+                localStorage.setItem(STORAGE_KEY, agoraIso);
+                ativarModoOficial(agoraIso, true);
+            });
+
+            // 8. Gerador de Imagem do Comprovante (Canvas PNG 1080x1920 Stories)
+            document.getElementById('btn-download').addEventListener('click', () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1920;
+                const ctx = canvas.getContext('2d');
+
+                const bg = ctx.createLinearGradient(0, 0, 0, 1920);
+                bg.addColorStop(0, '#181425');
+                bg.addColorStop(0.35, '#36224a');
+                bg.addColorStop(0.68, '#9e4756');
+                bg.addColorStop(0.88, '#e77e54');
+                bg.addColorStop(1, '#f9c86b');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 1080, 1920);
+
+                const sun = ctx.createRadialGradient(540, 1340, 30, 540, 1340, 340);
+                sun.addColorStop(0, '#fff8d6');
+                sun.addColorStop(0.45, 'rgba(252, 211, 106, 0.75)');
+                sun.addColorStop(1, 'rgba(242, 133, 68, 0)');
+                ctx.fillStyle = sun;
+                ctx.beginPath();
+                ctx.arc(540, 1340, 340, 0, Math.PI * 2);
+                ctx.fill();
+
+                const cardX = 110;
+                const cardY = 390;
+                const cardW = 860;
+                const cardH = 1040;
+                const r = 48;
+
+                ctx.fillStyle = 'rgba(250, 245, 239, 0.96)';
+                ctx.beginPath();
+                ctx.moveTo(cardX + r, cardY);
+                ctx.lineTo(cardX + cardW - r, cardY);
+                ctx.quadraticCurveTo(cardX + cardW, cardY, cardX + cardW, cardY + r);
+                ctx.lineTo(cardX + cardW, cardY + cardH - r);
+                ctx.quadraticCurveTo(cardX + cardW, cardY + cardH, cardX + cardW - r, cardY + cardH);
+                ctx.lineTo(cardX + r, cardY + cardH);
+                ctx.quadraticCurveTo(cardX, cardY + cardH, cardX, cardY + cardH - r);
+                ctx.lineTo(cardX, cardY + r);
+                ctx.quadraticCurveTo(cardX, cardY, cardX + r, cardY);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#e11d48';
+                ctx.font = 'bold 28px sans-serif';
+                ctx.fillText('REGISTRO OFICIAL DE NAMORO', 540, 510);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 84px Georgia, serif';
+                ctx.fillText('Igor & Mila', 540, 640);
+
+                ctx.fillStyle = '#b45309';
+                ctx.font = 'italic 42px Georgia, serif';
+                ctx.fillText('Ela disse SIM! ❤️💍', 540, 720);
+
+                ctx.strokeStyle = '#fcd34d';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(220, 790);
+                ctx.lineTo(860, 790);
+                ctx.stroke();
+
+                ctx.fillStyle = '#334155';
+                ctx.font = '34px sans-serif';
+                ctx.fillText('Local: Cumbuco / CE', 540, 885);
+                ctx.fillText(`Data: ${officialDateLabel.textContent}`, 540, 960);
+                ctx.fillText(`Comemoração: ${restauranteEscolhido}`, 540, 1035);
+                ctx.fillText('Status: Namorando oficialmente 🌅', 540, 1110);
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = '26px sans-serif';
+                ctx.fillText('Pôr do Sol no Cumbuco • 2026', 540, 1340);
+
+                const link = document.createElement('a');
+                link.download = 'igor-e-mila-cumbuco.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+
+            // 10. Compartilhamento WhatsApp com o restaurante escolhido
+            document.getElementById('btn-whatsapp').addEventListener('click', () => {
+                const msg = encodeURIComponent(`Pedido aceito oficialmente! ❤️💍 Agora é Igor & Mila • ${officialDateLabel.textContent} no Cumbuco/CE 🌅\n\nMinha escolha para comemorar hoje: ${restauranteEscolhido} 🍽️🥂`);
+                window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
