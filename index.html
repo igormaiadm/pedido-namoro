@@ -856,9 +856,9 @@
         .rest-photo-wrap {
             position: relative;
             width: 100%;
-            height: 155px;
+            height: 165px;
             overflow: hidden;
-            background: #1e293b;
+            background: linear-gradient(135deg, #2d1a33, #181425);
             cursor: zoom-in;
         }
 
@@ -882,7 +882,7 @@
             color: #fff;
             font-size: 10px;
             font-weight: 600;
-            padding: 3px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
             backdrop-filter: blur(4px);
         }
@@ -1387,11 +1387,17 @@
                     <div class="voucher-title">🍽️ Vale-Escolha • Jantar de Hoje</div>
                     <p class="voucher-sub" id="voucher-sub">Onde você quer comemorar nosso primeiro jantar oficial?</p>
 
-                    <!-- Lista de Restaurantes com Fotos do Salão -->
+                    <!-- Lista de Restaurantes com Fotos do Salão e Fallback Inteligente -->
                     <div class="restaurant-list" id="restaurant-list">
                         <div class="rest-card" data-rest="Le Charme Cumbuco">
-                            <div class="rest-photo-wrap" data-zoom-src="rest-lecharme.jpg" data-zoom-cap="Le Charme Cumbuco • Contemporâneo / Bistrô">
-                                <img src="rest-lecharme.jpg" alt="Le Charme Cumbuco">
+                            <div class="rest-photo-wrap" data-zoom-cap="Le Charme Cumbuco • Contemporâneo / Bistrô">
+                                <img
+                                    class="rest-img"
+                                    src="rest-lecharme.jpg"
+                                    data-base="rest-lecharme"
+                                    data-fallback="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+                                    alt="Le Charme Cumbuco"
+                                >
                                 <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
                             <div class="rest-body">
@@ -1402,8 +1408,14 @@
                         </div>
 
                         <div class="rest-card" data-rest="Sal Vila Restaurante">
-                            <div class="rest-photo-wrap" data-zoom-src="rest-salvila.jpg" data-zoom-cap="Sal Vila Restaurante • Contemporâneo / Frutos do Mar e Grelhados">
-                                <img src="rest-salvila.jpg" alt="Sal Vila Restaurante">
+                            <div class="rest-photo-wrap" data-zoom-cap="Sal Vila Restaurante • Contemporâneo / Frutos do Mar e Grelhados">
+                                <img
+                                    class="rest-img"
+                                    src="rest-salvila.jpg"
+                                    data-base="rest-salvila"
+                                    data-fallback="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80"
+                                    alt="Sal Vila Restaurante"
+                                >
                                 <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
                             <div class="rest-body">
@@ -1414,8 +1426,14 @@
                         </div>
 
                         <div class="rest-card" data-rest="Secret Spot Restaurante">
-                            <div class="rest-photo-wrap" data-zoom-src="rest-secretspot.jpg" data-zoom-cap="Secret Spot Restaurante • Contemporâneo / Frutos do Mar">
-                                <img src="rest-secretspot.jpg" alt="Secret Spot Restaurante">
+                            <div class="rest-photo-wrap" data-zoom-cap="Secret Spot Restaurante • Contemporâneo / Frutos do Mar">
+                                <img
+                                    class="rest-img"
+                                    src="rest-secretspot.jpg"
+                                    data-base="rest-secretspot"
+                                    data-fallback="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=900&q=80"
+                                    alt="Secret Spot Restaurante"
+                                >
                                 <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
                             <div class="rest-body">
@@ -1426,8 +1444,14 @@
                         </div>
 
                         <div class="rest-card" data-rest="NITHAI Restaurante Japones">
-                            <div class="rest-photo-wrap" data-zoom-src="rest-nithai.jpg" data-zoom-cap="NITHAI Restaurante Japones • Japonês / Asiático Contemporâneo">
-                                <img src="rest-nithai.jpg" alt="NITHAI Restaurante Japones">
+                            <div class="rest-photo-wrap" data-zoom-cap="NITHAI Restaurante Japones • Japonês / Asiático Contemporâneo">
+                                <img
+                                    class="rest-img"
+                                    src="rest-nithai.jpg"
+                                    data-base="rest-nithai"
+                                    data-fallback="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80"
+                                    alt="NITHAI Restaurante Japones"
+                                >
                                 <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
                             <div class="rest-body">
@@ -1438,8 +1462,14 @@
                         </div>
 
                         <div class="rest-card" data-rest="Terra Mia Pizzaria & Restaurante">
-                            <div class="rest-photo-wrap" data-zoom-src="rest-terramia.jpg" data-zoom-cap="Terra Mia | Pizzaria & Restaurante | Cumbuco • Italiano / Pizzaria">
-                                <img src="rest-terramia.jpg" alt="Terra Mia Pizzaria & Restaurante">
+                            <div class="rest-photo-wrap" data-zoom-cap="Terra Mia | Pizzaria & Restaurante | Cumbuco • Italiano / Pizzaria">
+                                <img
+                                    class="rest-img"
+                                    src="rest-terramia.jpg"
+                                    data-base="rest-terramia"
+                                    data-fallback="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
+                                    alt="Terra Mia Pizzaria & Restaurante"
+                                >
                                 <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
                             <div class="rest-body">
@@ -1450,8 +1480,14 @@
                         </div>
 
                         <div class="rest-card" data-rest="Sabor da Praia Steak House Cumbuco">
-                            <div class="rest-photo-wrap" data-zoom-src="rest-sabordapraia.jpg" data-zoom-cap="Sabor da Praia Steak House Cumbuco • Churrascaria / Carnes e Frutos do Mar">
-                                <img src="rest-sabordapraia.jpg" alt="Sabor da Praia Steak House Cumbuco">
+                            <div class="rest-photo-wrap" data-zoom-cap="Sabor da Praia Steak House Cumbuco • Churrascaria / Carnes e Frutos do Mar">
+                                <img
+                                    class="rest-img"
+                                    src="rest-sabordapraia.jpg"
+                                    data-base="rest-sabordapraia"
+                                    data-fallback="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=900&q=80"
+                                    alt="Sabor da Praia Steak House Cumbuco"
+                                >
                                 <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
                             <div class="rest-body">
@@ -1709,7 +1745,6 @@
                     footerTaps = 0;
                     localStorage.removeItem(STORAGE_KEY);
                     localStorage.removeItem(REST_STORAGE_KEY);
-                    alert('Teste resetado! A página vai recarregar na tela inicial.');
                     location.reload();
                 }
             });
@@ -1735,6 +1770,21 @@
 
             document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+            // 2.5 Sistema inteligente de carregamento das fotos dos restaurantes (.jpg -> .jpeg -> .png -> fallback)
+            document.querySelectorAll('.rest-img').forEach(img => {
+                const base = img.getAttribute('data-base');
+                const fallbackUrl = img.getAttribute('data-fallback');
+                const tentativasExt = [`${base}.jpg`, `${base}.jpeg`, `${base}.png`, fallbackUrl];
+                let idxExt = 0;
+
+                img.addEventListener('error', () => {
+                    idxExt++;
+                    if (idxExt < tentativasExt.length) {
+                        img.src = tentativasExt[idxExt];
+                    }
+                });
+            });
+
             // 3. Lightbox das Fotos Polaroid e das Fotos dos Restaurantes
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
@@ -1756,7 +1806,9 @@
             document.querySelectorAll('.rest-photo-wrap').forEach(wrap => {
                 wrap.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    abrirLightbox(wrap.getAttribute('data-zoom-src'), wrap.getAttribute('data-zoom-cap'));
+                    const imgEl = wrap.querySelector('img');
+                    const activeSrc = imgEl ? imgEl.currentSrc || imgEl.src : '';
+                    abrirLightbox(activeSrc, wrap.getAttribute('data-zoom-cap'));
                 });
             });
 
