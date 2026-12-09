@@ -14,6 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Biblioteca para gerar QR Code localmente no navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         :root {
             --bg-twilight: #181425;
@@ -568,6 +570,7 @@
             font-size: 1.45rem;
             color: #fde68a;
             margin-top: 14px;
+            text-align: center;
         }
 
         .lightbox-close {
@@ -643,12 +646,12 @@
         .proposal-card {
             position: relative;
             width: 100%;
-            max-width: 440px;
+            max-width: 460px;
             min-height: 410px;
             background: rgba(250, 245, 239, 0.97);
             color: #1f1a24;
             border-radius: 28px;
-            padding: 40px 24px 36px;
+            padding: 40px 20px 36px;
             text-align: center;
             border: 1px solid rgba(244, 162, 97, 0.4);
             box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
@@ -802,12 +805,12 @@
             color: #b45309;
         }
 
-        /* Vale-Escolha Jantar de Comemoração */
+        /* Vale-Escolha Jantar com Fotos e Botão Escolher */
         .voucher-box {
             width: 100%;
             margin-bottom: 14px;
             padding: 14px;
-            border-radius: 16px;
+            border-radius: 18px;
             background: #ffffff;
             border: 1px solid #fed7aa;
             text-align: left;
@@ -824,71 +827,213 @@
         }
 
         .voucher-sub {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: #475569;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .restaurant-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 14px;
         }
 
-        .rest-option {
-            display: flex;
-            flex-direction: column;
-            padding: 10px 12px;
-            border-radius: 12px;
+        .rest-card {
+            border-radius: 16px;
             border: 1.5px solid #e2e8f0;
             background: #f8fafc;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-align: left;
+            overflow: hidden;
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
 
-        .rest-option:active {
-            transform: scale(0.99);
-        }
-
-        .rest-option.selected {
+        .rest-card.selected {
             border-color: #f43f5e;
             background: #fff1f2;
-            box-shadow: 0 4px 12px rgba(244, 63, 94, 0.12);
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.14);
         }
 
-        .rest-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+        .rest-photo-wrap {
+            position: relative;
+            width: 100%;
+            height: 155px;
+            overflow: hidden;
+            background: #1e293b;
+            cursor: zoom-in;
+        }
+
+        .rest-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .rest-card:hover .rest-photo-wrap img {
+            transform: scale(1.03);
+        }
+
+        .rest-photo-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+
+        .rest-body {
+            padding: 12px 14px 14px;
         }
 
         .rest-name {
-            font-size: 0.85rem;
+            font-size: 0.94rem;
             font-weight: 700;
             color: #0f172a;
+            line-height: 1.3;
         }
 
-        .rest-option.selected .rest-name {
+        .rest-card.selected .rest-name {
             color: #be123c;
         }
 
-        .rest-check {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #e11d48;
-            opacity: 0;
-        }
-
-        .rest-option.selected .rest-check {
-            opacity: 1;
-        }
-
         .rest-cuisine {
-            font-size: 0.74rem;
+            font-size: 0.76rem;
             color: #64748b;
-            margin-top: 2px;
+            margin-top: 3px;
+            margin-bottom: 10px;
+        }
+
+        .btn-choose-rest {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 11px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-choose-rest:active {
+            transform: scale(0.98);
+        }
+
+        .rest-card.selected .btn-choose-rest,
+        .btn-choose-rest:hover {
+            background: linear-gradient(135deg, #f43f5e, #f97316);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(244, 63, 94, 0.25);
+        }
+
+        /* Cartão de Confirmação + QR Code do Restaurante */
+        .qr-result-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 14px 10px 6px;
+            animation: fadeInScale 0.35s ease;
+        }
+
+        .qr-result-box.active {
+            display: flex;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .chosen-rest-pill {
+            display: inline-block;
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .chosen-rest-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .chosen-rest-sub {
+            font-size: 0.78rem;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+
+        .qr-frame {
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 18px;
+            border: 2px solid #fed7aa;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-frame img,
+        .qr-frame canvas {
+            display: block;
+            border-radius: 6px;
+        }
+
+        .qr-links-row {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .btn-open-maps {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24);
+        }
+
+        .btn-change-rest {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
         }
 
         .action-buttons-stack {
@@ -1238,58 +1383,101 @@
                 </div>
 
                 <!-- Vale-Escolha Jantar de Comemoração -->
-                <div class="voucher-box">
+                <div class="voucher-box" id="voucher-box">
                     <div class="voucher-title">🍽️ Vale-Escolha • Jantar de Hoje</div>
-                    <p class="voucher-sub">Onde você quer comemorar nosso primeiro jantar oficial?</p>
+                    <p class="voucher-sub" id="voucher-sub">Onde você quer comemorar nosso primeiro jantar oficial?</p>
 
+                    <!-- Lista de Restaurantes com Fotos do Salão -->
                     <div class="restaurant-list" id="restaurant-list">
-                        <button type="button" class="rest-option selected" data-rest="Le Charme Cumbuco">
-                            <div class="rest-top">
-                                <span class="rest-name">Le Charme Cumbuco</span>
-                                <span class="rest-check">✓</span>
+                        <div class="rest-card" data-rest="Le Charme Cumbuco">
+                            <div class="rest-photo-wrap" data-zoom-src="rest-lecharme.jpg" data-zoom-cap="Le Charme Cumbuco • Contemporâneo / Bistrô">
+                                <img src="rest-lecharme.jpg" alt="Le Charme Cumbuco">
+                                <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
-                            <span class="rest-cuisine">Contemporâneo / Bistrô</span>
-                        </button>
+                            <div class="rest-body">
+                                <div class="rest-name">Le Charme Cumbuco</div>
+                                <div class="rest-cuisine">Contemporâneo / Bistrô</div>
+                                <button type="button" class="btn-choose-rest" data-choose="Le Charme Cumbuco">Escolher</button>
+                            </div>
+                        </div>
 
-                        <button type="button" class="rest-option" data-rest="Sal Vila Restaurante">
-                            <div class="rest-top">
-                                <span class="rest-name">Sal Vila Restaurante</span>
-                                <span class="rest-check">✓</span>
+                        <div class="rest-card" data-rest="Sal Vila Restaurante">
+                            <div class="rest-photo-wrap" data-zoom-src="rest-salvila.jpg" data-zoom-cap="Sal Vila Restaurante • Contemporâneo / Frutos do Mar e Grelhados">
+                                <img src="rest-salvila.jpg" alt="Sal Vila Restaurante">
+                                <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
-                            <span class="rest-cuisine">Contemporâneo / Frutos do Mar e Grelhados</span>
-                        </button>
+                            <div class="rest-body">
+                                <div class="rest-name">Sal Vila Restaurante</div>
+                                <div class="rest-cuisine">Contemporâneo / Frutos do Mar e Grelhados</div>
+                                <button type="button" class="btn-choose-rest" data-choose="Sal Vila Restaurante">Escolher</button>
+                            </div>
+                        </div>
 
-                        <button type="button" class="rest-option" data-rest="Secret Spot Restaurante">
-                            <div class="rest-top">
-                                <span class="rest-name">Secret Spot Restaurante</span>
-                                <span class="rest-check">✓</span>
+                        <div class="rest-card" data-rest="Secret Spot Restaurante">
+                            <div class="rest-photo-wrap" data-zoom-src="rest-secretspot.jpg" data-zoom-cap="Secret Spot Restaurante • Contemporâneo / Frutos do Mar">
+                                <img src="rest-secretspot.jpg" alt="Secret Spot Restaurante">
+                                <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
-                            <span class="rest-cuisine">Contemporâneo / Frutos do Mar</span>
-                        </button>
+                            <div class="rest-body">
+                                <div class="rest-name">Secret Spot Restaurante</div>
+                                <div class="rest-cuisine">Contemporâneo / Frutos do Mar</div>
+                                <button type="button" class="btn-choose-rest" data-choose="Secret Spot Restaurante">Escolher</button>
+                            </div>
+                        </div>
 
-                        <button type="button" class="rest-option" data-rest="NITHAI Restaurante Japones">
-                            <div class="rest-top">
-                                <span class="rest-name">NITHAI Restaurante Japones</span>
-                                <span class="rest-check">✓</span>
+                        <div class="rest-card" data-rest="NITHAI Restaurante Japones">
+                            <div class="rest-photo-wrap" data-zoom-src="rest-nithai.jpg" data-zoom-cap="NITHAI Restaurante Japones • Japonês / Asiático Contemporâneo">
+                                <img src="rest-nithai.jpg" alt="NITHAI Restaurante Japones">
+                                <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
-                            <span class="rest-cuisine">Japonês / Asiático Contemporâneo</span>
-                        </button>
+                            <div class="rest-body">
+                                <div class="rest-name">NITHAI Restaurante Japones</div>
+                                <div class="rest-cuisine">Japonês / Asiático Contemporâneo</div>
+                                <button type="button" class="btn-choose-rest" data-choose="NITHAI Restaurante Japones">Escolher</button>
+                            </div>
+                        </div>
 
-                        <button type="button" class="rest-option" data-rest="Terra Mia Pizzaria & Restaurante">
-                            <div class="rest-top">
-                                <span class="rest-name">Terra Mia | Pizzaria & Restaurante | Cumbuco</span>
-                                <span class="rest-check">✓</span>
+                        <div class="rest-card" data-rest="Terra Mia Pizzaria & Restaurante">
+                            <div class="rest-photo-wrap" data-zoom-src="rest-terramia.jpg" data-zoom-cap="Terra Mia | Pizzaria & Restaurante | Cumbuco • Italiano / Pizzaria">
+                                <img src="rest-terramia.jpg" alt="Terra Mia Pizzaria & Restaurante">
+                                <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
-                            <span class="rest-cuisine">Italiano / Pizzaria</span>
-                        </button>
+                            <div class="rest-body">
+                                <div class="rest-name">Terra Mia | Pizzaria & Restaurante | Cumbuco</div>
+                                <div class="rest-cuisine">Italiano / Pizzaria</div>
+                                <button type="button" class="btn-choose-rest" data-choose="Terra Mia Pizzaria & Restaurante">Escolher</button>
+                            </div>
+                        </div>
 
-                        <button type="button" class="rest-option" data-rest="Sabor da Praia Steak House Cumbuco">
-                            <div class="rest-top">
-                                <span class="rest-name">Sabor da Praia Steak House Cumbuco</span>
-                                <span class="rest-check">✓</span>
+                        <div class="rest-card" data-rest="Sabor da Praia Steak House Cumbuco">
+                            <div class="rest-photo-wrap" data-zoom-src="rest-sabordapraia.jpg" data-zoom-cap="Sabor da Praia Steak House Cumbuco • Churrascaria / Carnes e Frutos do Mar">
+                                <img src="rest-sabordapraia.jpg" alt="Sabor da Praia Steak House Cumbuco">
+                                <span class="rest-photo-badge">🔍 Ampliar</span>
                             </div>
-                            <span class="rest-cuisine">Churrascaria / Carnes e Frutos do Mar</span>
-                        </button>
+                            <div class="rest-body">
+                                <div class="rest-name">Sabor da Praia Steak House Cumbuco</div>
+                                <div class="rest-cuisine">Churrascaria / Carnes e Frutos do Mar</div>
+                                <button type="button" class="btn-choose-rest" data-choose="Sabor da Praia Steak House Cumbuco">Escolher</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resultado com QR Code do Google Maps após clicar em "Escolher" -->
+                    <div class="qr-result-box" id="qr-result-box">
+                        <span class="chosen-rest-pill">✓ Jantar Confirmado</span>
+                        <h3 class="chosen-rest-title" id="chosen-rest-title">Le Charme Cumbuco</h3>
+                        <p class="chosen-rest-sub">Aponte a câmera ou toque abaixo para abrir a rota no Google Maps 📍</p>
+
+                        <div class="qr-frame" id="qrcode-container"></div>
+
+                        <div class="qr-links-row">
+                            <a href="#" target="_blank" rel="noopener" class="btn-open-maps" id="btn-open-maps">
+                                Abrir localização no Google Maps 🗺️
+                            </a>
+                            <button type="button" class="btn-change-rest" id="btn-change-rest">
+                                Trocar restaurante
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1547,19 +1735,28 @@
 
             document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-            // 3. Lightbox das Fotos Polaroid
+            // 3. Lightbox das Fotos Polaroid e das Fotos dos Restaurantes
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
             const lightboxCaption = document.getElementById('lightbox-caption');
             const lightboxClose = document.getElementById('lightbox-close');
 
+            function abrirLightbox(src, cap) {
+                lightboxImg.src = src;
+                lightboxCaption.textContent = cap;
+                lightbox.classList.add('active');
+            }
+
             document.querySelectorAll('.polaroid').forEach(card => {
                 card.addEventListener('click', () => {
-                    const src = card.getAttribute('data-src');
-                    const cap = card.getAttribute('data-caption');
-                    lightboxImg.src = src;
-                    lightboxCaption.textContent = cap;
-                    lightbox.classList.add('active');
+                    abrirLightbox(card.getAttribute('data-src'), card.getAttribute('data-caption'));
+                });
+            });
+
+            document.querySelectorAll('.rest-photo-wrap').forEach(wrap => {
+                wrap.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    abrirLightbox(wrap.getAttribute('data-zoom-src'), wrap.getAttribute('data-zoom-cap'));
                 });
             });
 
@@ -1675,29 +1872,92 @@
             btnNao.addEventListener('touchstart', fugirBotaoNao, { passive: false });
             btnNao.addEventListener('click', fugirBotaoNao);
 
-            // 6. Seletor do Vale-Escolha (Restaurante de Comemoração)
-            let restauranteEscolhido = localStorage.getItem(REST_STORAGE_KEY) || 'Le Charme Cumbuco';
-            const restOptions = document.querySelectorAll('.rest-option');
+            // 6. Seletor do Vale-Escolha + Gerador de QR Code do Google Maps
+            const MAP_URLS = {
+                'Le Charme Cumbuco': 'https://www.google.com/maps/search/?api=1&query=Le+Charme+Gastrobar+Cumbuco+CE',
+                'Sal Vila Restaurante': 'https://www.google.com/maps/search/?api=1&query=Sal+Vila+Restaurante+Cumbuco+CE',
+                'Secret Spot Restaurante': 'https://www.google.com/maps/search/?api=1&query=Secret+Spot+Restaurante+Cumbuco+CE',
+                'NITHAI Restaurante Japones': 'https://www.google.com/maps/search/?api=1&query=NITHAI+Restaurante+Japones+Cumbuco+CE',
+                'Terra Mia Pizzaria & Restaurante': 'https://www.google.com/maps/search/?api=1&query=Terra+Mia+Trattoria+Pizzaria+Cumbuco+CE',
+                'Sabor da Praia Steak House Cumbuco': 'https://www.google.com/maps/search/?api=1&query=Sabor+da+Praia+Steak+House+Cumbuco+CE'
+            };
 
-            function atualizarSelecaoRestaurante(nomeRest) {
-                restauranteEscolhido = nomeRest;
-                localStorage.setItem(REST_STORAGE_KEY, nomeRest);
-                restOptions.forEach(opt => {
-                    if (opt.getAttribute('data-rest') === nomeRest) {
-                        opt.classList.add('selected');
-                    } else {
-                        opt.classList.remove('selected');
-                    }
-                });
+            let restauranteEscolhido = localStorage.getItem(REST_STORAGE_KEY) || '';
+            const restaurantListEl = document.getElementById('restaurant-list');
+            const voucherSubEl = document.getElementById('voucher-sub');
+            const qrResultBoxEl = document.getElementById('qr-result-box');
+            const chosenRestTitleEl = document.getElementById('chosen-rest-title');
+            const qrcodeContainerEl = document.getElementById('qrcode-container');
+            const btnOpenMapsEl = document.getElementById('btn-open-maps');
+            const btnChangeRestEl = document.getElementById('btn-change-rest');
+            const restCards = document.querySelectorAll('.rest-card');
+
+            function renderizarQrCodeRestaurante(nomeRest) {
+                const mapsUrl = MAP_URLS[nomeRest] || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nomeRest + ' Cumbuco CE')}`;
+                chosenRestTitleEl.textContent = nomeRest;
+                btnOpenMapsEl.href = mapsUrl;
+
+                qrcodeContainerEl.innerHTML = '';
+                if (typeof QRCode !== 'undefined') {
+                    new QRCode(qrcodeContainerEl, {
+                        text: mapsUrl,
+                        width: 196,
+                        height: 196,
+                        colorDark: '#181425',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } else {
+                    const fallbackImg = document.createElement('img');
+                    fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=196x196&data=${encodeURIComponent(mapsUrl)}`;
+                    fallbackImg.alt = `QR Code Google Maps - ${nomeRest}`;
+                    fallbackImg.width = 196;
+                    fallbackImg.height = 196;
+                    qrcodeContainerEl.appendChild(fallbackImg);
+                }
+
+                restaurantListEl.style.display = 'none';
+                voucherSubEl.style.display = 'none';
+                qrResultBoxEl.classList.add('active');
             }
 
-            atualizarSelecaoRestaurante(restauranteEscolhido);
+            function confirmarEscolhaRestaurante(nomeRest) {
+                restauranteEscolhido = nomeRest;
+                localStorage.setItem(REST_STORAGE_KEY, nomeRest);
 
-            restOptions.forEach(opt => {
-                opt.addEventListener('click', () => {
-                    atualizarSelecaoRestaurante(opt.getAttribute('data-rest'));
+                restCards.forEach(card => {
+                    if (card.getAttribute('data-rest') === nomeRest) {
+                        card.classList.add('selected');
+                    } else {
+                        card.classList.remove('selected');
+                    }
+                });
+
+                renderizarQrCodeRestaurante(nomeRest);
+            }
+
+            document.querySelectorAll('.btn-choose-rest').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const nome = btn.getAttribute('data-choose');
+                    confirmarEscolhaRestaurante(nome);
                 });
             });
+
+            btnChangeRestEl.addEventListener('click', () => {
+                qrResultBoxEl.classList.remove('active');
+                restaurantListEl.style.display = 'flex';
+                voucherSubEl.style.display = 'block';
+            });
+
+            if (restauranteEscolhido) {
+                restCards.forEach(card => {
+                    if (card.getAttribute('data-rest') === restauranteEscolhido) {
+                        card.classList.add('selected');
+                    }
+                });
+                renderizarQrCodeRestaurante(restauranteEscolhido);
+            }
 
             // 7. Celebração + Persistência (localStorage) + Cronômetro Oficial
             const liveTimerEl = document.getElementById('live-timer');
@@ -1903,6 +2163,7 @@
 
             // 8. Gerador de Imagem do Comprovante (Canvas PNG 1080x1920 Stories)
             document.getElementById('btn-download').addEventListener('click', () => {
+                const restTexto = restauranteEscolhido || 'A definir no Cumbuco';
                 const canvas = document.createElement('canvas');
                 canvas.width = 1080;
                 canvas.height = 1920;
@@ -1970,7 +2231,7 @@
                 ctx.font = '34px sans-serif';
                 ctx.fillText('Local: Cumbuco / CE', 540, 885);
                 ctx.fillText(`Data: ${officialDateLabel.textContent}`, 540, 960);
-                ctx.fillText(`Comemoração: ${restauranteEscolhido}`, 540, 1035);
+                ctx.fillText(`Comemoração: ${restTexto}`, 540, 1035);
                 ctx.fillText('Status: Namorando oficialmente 🌅', 540, 1110);
 
                 ctx.fillStyle = '#64748b';
@@ -1983,9 +2244,11 @@
                 link.click();
             });
 
-            // 10. Compartilhamento WhatsApp com o restaurante escolhido
+            // 10. Compartilhamento WhatsApp com o restaurante escolhido e link do Maps
             document.getElementById('btn-whatsapp').addEventListener('click', () => {
-                const msg = encodeURIComponent(`Pedido aceito oficialmente! ❤️💍 Agora é Igor & Mila • ${officialDateLabel.textContent} no Cumbuco/CE 🌅\n\nMinha escolha para comemorar hoje: ${restauranteEscolhido} 🍽️🥂`);
+                const restTexto = restauranteEscolhido || 'A definir no Cumbuco';
+                const mapsLink = restauranteEscolhido ? `\n📍 Localização: ${MAP_URLS[restauranteEscolhido]}` : '';
+                const msg = encodeURIComponent(`Pedido aceito oficialmente! ❤️💍 Agora é Igor & Mila • ${officialDateLabel.textContent} no Cumbuco/CE 🌅\n\nMinha escolha para comemorar hoje: ${restTexto} 🍽️🥂${mapsLink}`);
                 window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
             });
         });
